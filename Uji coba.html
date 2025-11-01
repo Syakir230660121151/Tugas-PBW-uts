@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Coba - Landing Page Kesehatan</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Pengaturan Dasar dan Font */
+        :root {
+            --primary-green: #27ae60;
+            --secondary-green: #2ecc71;
+            --light-green: #f0fdf4;
+            --dark-text: #333;
+            --light-text: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            background-color: #ffffff;
+            color: var(--dark-text);
+        }
+
+        /* Struktur Halaman (Header, Main, Footer) */
+        header {
+            background-color: var(--light-text);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        /* Penggunaan Flexbox untuk Layout Navigasi */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green);
+        }
+
+        /* Tombol CTA dan Interaktivitas CSS */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--light-text);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #219150;
+        }
+
+        /* Penggunaan Flexbox untuk Hero Section */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            background-color: var(--light-green);
+            min-height: 80vh;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Penggunaan Grid untuk Layout Layanan */
+        .services-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-text);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--light-green);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .service-card .icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Bagian Kontak */
+        .contact-section {
+            padding: 4rem 2rem;
+            background-color: var(--light-text);
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-form {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form input[type="email"] {
+            padding: 0.75rem;
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-text);
+            color: var(--light-text);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .footer-info {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Pengaturan Menu Hamburger (Mobile) */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--dark-text);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Spesifikasi Wajib: Responsif */
+
+        /* Tampilan Tablet */
+        @media(max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tampilan Smartphone */
+        @media(max-width: 768px) {
+            /* JavaScript akan mengontrol kelas .active */
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px; /* Tinggi header */
+                flex-direction: column;
+                background-color: #fff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 1.5rem 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            /* Mengubah .hamburger menjadi 'X' saat menu aktif */
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            /* Layout Hero diubah jadi 1 kolom */
+            .hero-section {
+                flex-direction: column;
+                padding: 2rem;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            /* Layout Layanan diubah jadi 1 kolom */
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                flex-direction: column;
+                align-items: center;
+                width: 90%;
+                margin: 2rem auto 0;
+            }
+            .contact-form input[type="email"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="nav-logo">SehatSelalu</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link">Beranda</a></li>
+                <li class="nav-item"><a href="#layanan" class="nav-link">Layanan</a></li>
+                <li class="nav-item"><a href="#kontak" class="nav-link">Kontak</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <h1>Jaga Kesehatan Anda Bersama Kami</h1>
+                <p>Dapatkan tips kesehatan, artikel terbaru, dan layanan konsultasi profesional untuk hidup yang lebih sehat.</p>
+                <a href="#layanan" class="cta-button">Lihat Layanan Kami</a>
+            </div>
+            <div class="hero-image">
+                <img src ="dokter.jpg" alt="Dokter Kesehatan">
+            </div>
+        </section>
+
+        <section id="layanan" class="services-section">
+            <h2>Layanan Unggulan Kami</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-user-md icon"></i>
+                    <h3>Konsultasi Online</h3>
+                    <p>Bicara langsung dengan dokter ahli kami kapan saja, di mana saja.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-notes-medical icon"></i>
+                    <h3>Artikel Kesehatan</h3>
+                    <p>Baca artikel terpercaya yang ditulis oleh para profesional medis.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-pills icon"></i>
+                    <h3>Informasi Obat</h3>
+                    <p>Temukan informasi lengkap dan dosis obat yang Anda butuhkan.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="kontak" class="contact-section">
+            <h2>Hubungi Kami</h2>
+            <p>Ada pertanyaan? Jangan ragu untuk menghubungi tim kami.</p>
+            <form class="contact-form">
+                <input type="email" placeholder="Masukkan email Anda" required>
+                <button type="submit" class="cta-button">Kirim</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 SehatSelalu. Hak Cipta Dilindungi.</p>
+        <div class="footer-info">
+            <span>Kontak: info@sehatselalu.com</span>
+        </div>
+    </footer>
+
+    <script>
+        // Mengambil elemen yang dibutuhkan
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        // Menambahkan 'click' event listener ke hamburger
+        hamburger.addEventListener("click", () => {
+            // Toggle kelas 'active' pada hamburger dan navMenu
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+
+        // Menutup menu saat sebuah link diklik
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    </script>
+</body>
+</html>
